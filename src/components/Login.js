@@ -7,10 +7,13 @@ const Login = ({ setUser }) => {
 
   const handleLogin = async () => {
     try {
-      const { data } = await axios.post("https://chatsphere-backend-production-dd8b.up.railway.app/auth/login", {
-        username,
-        password,
-      });
+      const { data } = await axios.post(
+        " https://chat-backend-zyax.onrender.com/auth/login",
+        {
+          username,
+          password,
+        },
+      );
       setUser(data);
     } catch (error) {
       console.error(error.response?.data?.message || "Error logging in");

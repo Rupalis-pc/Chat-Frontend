@@ -5,9 +5,9 @@ import MessageList from "./MessageList";
 import "./chat.css";
 
 //correction made
-const socket = io("https://chatsphere-backend-production-dd8b.up.railway.app", {
+const socket = io("https://chat-backend-zyax.onrender.com", {
   transports: ["websocket", "polling"],
-  withCredentials: true
+  withCredentials: true,
 });
 
 export const Chat = ({ user }) => {
@@ -20,9 +20,12 @@ export const Chat = ({ user }) => {
     // Fetch all users excluding the current user
     const fetchUsers = async () => {
       try {
-        const { data } = await axios.get("https://chatsphere-backend-production-dd8b.up.railway.app/users", {
-          params: { currentUser: user.username },
-        });
+        const { data } = await axios.get(
+          " https://chat-backend-zyax.onrender.com/users",
+          {
+            params: { currentUser: user.username },
+          },
+        );
         setUsers(data);
       } catch (error) {
         console.error("Error fetching users", error);
@@ -45,9 +48,12 @@ export const Chat = ({ user }) => {
 
   const fetchMessages = async (receiver) => {
     try {
-      const { data } = await axios.get("https://chatsphere-backend-production-dd8b.up.railway.app/messages", {
-        params: { sender: user.username, receiver },
-      });
+      const { data } = await axios.get(
+        " https://chat-backend-zyax.onrender.com/messages",
+        {
+          params: { sender: user.username, receiver },
+        },
+      );
       setMessages(data);
       setCurrentChat(receiver);
     } catch (error) {
@@ -74,8 +80,9 @@ export const Chat = ({ user }) => {
         {users.map((u) => (
           <div
             key={u._id}
-            className={`chat-user ${currentChat === u.username ? "active" : ""
-              }`}
+            className={`chat-user ${
+              currentChat === u.username ? "active" : ""
+            }`}
             onClick={() => fetchMessages(u.username)}
           >
             {u.username}
